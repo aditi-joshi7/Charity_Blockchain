@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <!-- Hero Section -->
+    <div class="row mb-5">
+        <div class="col-md-12 text-center">
+            <h1 class="display-4">Make a Difference Today</h1>
+            <p class="lead">Your donation can help change lives and create a better world for everyone.</p>
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('donate') }}" class="btn btn-primary btn-lg">Donate Now</a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg">Login to Donate</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Categories Section -->
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <h2 class="text-center mb-4">Our Causes</h2>
+        </div>
+        <div class="col-md-3">
+            <div class="card h-100 text-center">
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <div>
+                        <i class="fas fa-utensils fa-3x mb-3 text-primary"></i>
+                        <h5 class="card-title">Food</h5>
+                        <p class="card-text">Help provide food to those in need.</p>
+                    </div>
+                    <a href="{{ url_for('food') }}" class="btn btn-outline-primary mt-3">Learn More</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card h-100 text-center">
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <div>
+                        <i class="fas fa-heartbeat fa-3x mb-3 text-primary"></i>
+                        <h5 class="card-title">Health</h5>
+                        <p class="card-text">Support healthcare initiatives.</p>
+                    </div>
+                    <a href="{{ url_for('health') }}" class="btn btn-outline-primary mt-3">Learn More</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card h-100 text-center">
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <div>
+                        <i class="fas fa-graduation-cap fa-3x mb-3 text-primary"></i>
+                        <h5 class="card-title">Education</h5>
+                        <p class="card-text">Help provide education opportunities.</p>
+                    </div>
+                    <a href="{{ url_for('education') }}" class="btn btn-outline-primary mt-3">Learn More</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card h-100 text-center">
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <div>
+                        <i class="fas fa-hands-helping fa-3x mb-3 text-primary"></i>
+                        <h5 class="card-title">Disaster Relief</h5>
+                        <p class="card-text">Support disaster relief efforts.</p>
+                    </div>
+                    <a href="{{ url_for('disaster') }}" class="btn btn-outline-primary mt-3">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Campaigns Section -->
+    <div class="row">
+        <div class="col-md-12">
+            <h2 class="text-center mb-4">Active Campaigns</h2>
+        </div>
+        {% if campaigns %}
+            {% for campaign in campaigns %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ campaign.title }}</h5>
+                        <p class="card-text">{{ campaign.description }}</p>
+                        <div class="progress mb-3">
+                            {% set percentage = (campaign.current_amount / campaign.target_amount * 100) %}
+                            <div class="progress-bar" role="progressbar" style="width: {{ percentage }}%">
+                                {{ "%.1f"|format(percentage) }}%
+                            </div>
+                        </div>
+                        <p class="card-text">
+                            <small class="text-muted">
+                                ${{ "%.2f"|format(campaign.current_amount) }} raised of ${{ "%.2f"|format(campaign.target_amount) }}
+                            </small>
+                        </p>
+                        {% if current_user.is_authenticated %}
+                            <a href="{{ url_for('donate') }}" class="btn btn-primary">Donate Now</a>
+                        {% else %}
+                            <a href="{{ url_for('login') }}" class="btn btn-primary">Login to Donate</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="col-md-12 text-center">
+                <p>No active campaigns at the moment. Please check back later!</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
